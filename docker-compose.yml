@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-fss}
+      POSTGRES_USER: ${POSTGRES_USER:-fss}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localdevpassword}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-fss}:${POSTGRES_PASSWORD:-localdevpassword}@db:5432/${POSTGRES_DB:-fss}?sslmode=disable
+      UPLOAD_DIR: /app/uploads
+      PORT: 8080
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - ./uploads:/app/uploads
+
+volumes:
+  db_data:

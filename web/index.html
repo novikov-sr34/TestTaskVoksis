@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Storage Service</title>
+  <link rel="stylesheet" href="/web/style.css">
+  <script src="/web/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero"><div><span class="eyebrow">FILE STORAGE SERVICE</span><h1>Ваши файлы</h1><p>Загружайте, просматривайте и скачивайте файлы в одном месте.</p></div><span class="badge" id="count">0 файлов</span></header>
+    <section class="panel upload"><div><h2>Загрузка файлов</h2><p>Выберите до 20 файлов, общий размер — до 100 МиБ.</p></div><form id="upload-form"><label class="picker" for="files"><span class="picker-icon">↑</span><strong>Выбрать файлы</strong><small id="chosen">Файлы не выбраны</small></label><input id="files" name="files" type="file" multiple required><button class="primary" type="submit" id="upload-button">Загрузить</button></form><div id="upload-status" class="status" role="status" aria-live="polite"></div></section>
+    <section class="panel"><div class="section-head"><div><h2>Список файлов</h2><p>Метаданные хранятся в PostgreSQL.</p></div><button type="button" class="secondary" id="refresh">Обновить список</button></div><div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="select-all" aria-label="Выбрать все файлы"></th><th>Имя файла</th><th>Размер</th><th>Дата загрузки</th><th>Тип</th><th></th></tr></thead><tbody id="file-list"></tbody></table></div><p id="empty" class="empty" hidden>Файлов пока нет. Загрузите первый файл.</p><div class="footer"><span id="selected-count">Выбрано: 0</span><button type="button" class="danger" id="delete" disabled>Удалить выбранные</button></div><div id="list-status" class="status" role="status" aria-live="polite"></div></section>
+  </main>
+</body>
+</html>
